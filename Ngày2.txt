@@ -1,0 +1,43 @@
+ NOTE NGHIÊN CỨU – NGÀY 2
+ 1. Câu hỏi nghiên cứu
+Một số câu hỏi:
+- `@SpringBootApplication` có tác dụng gì và tại sao cần có annotation này?
+- `@RestController`, `@GetMapping`, `@Service`, `@Component` được sử dụng như thế nào?
+- `GreetingService` có vai trò gì? Tại sao cần tách logic ra Service?
+- Constructor Injection là gì và tại sao nên inject Service qua constructor?
+- Spring Boot đọc cấu hình trong `application.properties` như thế nào?
+- `@Value` dùng để lấy giá trị từ file cấu hình ra sao?
+- Một request từ Client đi qua những thành phần nào trước khi trả kết quả?
+2. Nguồn đã tìm hiểu:
+- Nội dung bài học và các ví dụ code thực hành.
+- Các câu hỏi, lỗi gặp phải trong quá trình tạo project Spring Boot.
+- Tài liệu và hướng dẫn về các annotation của Spring Boot.
+3. Kiến thức trước đây và kết quả thử nghiệm
+3.1. Tìm hiểu các annotation trong Spring Boot:
+- `@SpringBootApplication`: Đánh dấu class khởi động chính của ứng dụng Spring Boot.
+- `@RestController`: Đánh dấu Controller để tiếp nhận request và trả dữ liệu về Client, thường là JSON hoặc nội dung văn bản.
+- `@GetMapping`: Khai báo API sử dụng phương thức GET.
+- `@Service`: Đánh dấu class xử lý logic nghiệp vụ.
+- `@Component`: Đánh dấu một class để Spring quản lý và tạo Bean.
+3.3. Tìm hiểu application.properties và @Value
+Tôi đã thực hành thêm thuộc tính:
+`app.greeting-prefix=Xin chào`
+vào file `application.properties`.
+Sau đó sử dụng
+`@Value("${app.greeting-prefix}")`
+để lấy giá trị cấu hình vào biến `greetingPrefix` trong `GreetingService`.
+Kết quả là khi thay đổi nội dung trong file cấu hình, lời chào trả về cũng thay đổi mà không cần sửa logic trong Service.
+3.4. Tìm hiểu luồng xử lý một request
+Tìm hiểu luồng xử lý cơ bản khi Client gửi request đến Spring Boot:
+Client → DispatcherServlet → Controller → Service → trả kết quả về Client.
+Trong đó:
+- Client gửi request đến Server.
+- DispatcherServlet tiếp nhận request và tìm Controller phù hợp.
+- Controller nhận dữ liệu và gọi Service khi cần xử lý nghiệp vụ.
+- Service thực hiện logic và trả kết quả cho Controller.
+- Controller trả response về Client.
+ 4. Kết luận
+Sau khi tìm hiểu và thực hành, hiểu được cách tổ chức một project Spring Boot cơ bản, biết vai trò của Controller và Service, cách inject dependency thông qua constructor và cách đọc giá trị từ file cấu hình bằng `@Value`.
+5. Áp dụng vào thực tế
+Thực hành xây dựng project `hello-api` với một API GET nhận tên người dùng và trả về lời chào.
+Đồng thời tách logic xử lý sang `GreetingService` và đưa nội dung lời chào vào `application.properties` để có thể thay đổi thông qua cấu hình.
