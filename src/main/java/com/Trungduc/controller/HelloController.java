@@ -20,4 +20,9 @@ public class HelloController {
     public String getHello(@RequestParam(defaultValue = "ban") String name) {
         return greetingService.getGreeting(name);
     }
+
+    @GetMapping("/greeting")
+    public String getGreeting(@RequestParam String name){
+        return greetingService.greeting(name);
+    }
 }
